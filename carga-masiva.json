@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Post sobre Angular",
+    "body": "Angular 18 introduce Signals para mejorar la reactividad y el rendimiento de las aplicaciones web modernas.",
+    "author": "Google Dev"
+  },
+  {
+    "title": "Arquitectura NestJS",
+    "body": "NestJS utiliza módulos, controladores y servicios para mantener una arquitectura escalable y fácil de mantener.",
+    "author": "Kamil Mysliwiec"
+  },
+  {
+    "title": "Ventajas de Docker",
+    "body": "Docker permite empaquetar aplicaciones y sus dependencias en contenedores ligeros y portátiles.",
+    "author": "Docker Fan"
+  }
+]

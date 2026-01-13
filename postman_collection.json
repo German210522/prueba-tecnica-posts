@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Prueba Tecnica FullStack - Posts API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "1. Listar Posts (Paginado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/posts?page=1&limit=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Obtener Post por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/posts/{{post_id}}"
+          }
+        },
+        {
+          "name": "3. Crear Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Nuevo Post desde Postman\", \"body\": \"Este es el contenido del post creado para pruebas unitarias.\", \"author\": \"Tester\"}"
+            },
+            "url": "http://localhost:3000/posts"
+          }
+        },
+        {
+          "name": "4. Carga Masiva (Bulk)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[{\"title\": \"Post sobre Angular\", \"body\": \"Angular 18 introduce Signals para mejorar la reactividad y el rendimiento de las aplicaciones web modernas.\", \"author\": \"Google Dev\"}, {\"title\": \"Arquitectura NestJS\", \"body\": \"NestJS utiliza m\\u00f3dulos, controladores y servicios para mantener una arquitectura escalable y f\\u00e1cil de mantener.\", \"author\": \"Kamil Mysliwiec\"}, {\"title\": \"Ventajas de Docker\", \"body\": \"Docker permite empaquetar aplicaciones y sus dependencias en contenedores ligeros y port\\u00e1tiles.\", \"author\": \"Docker Fan\"}]"
+            },
+            "url": "http://localhost:3000/posts/bulk"
+          }
+        },
+        {
+          "name": "5. Actualizar Post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"T\\u00edtulo Actualizado\", \"body\": \"Contenido actualizado correctamente.\"}"
+            },
+            "url": "http://localhost:3000/posts/{{post_id}}"
+          }
+        },
+        {
+          "name": "6. Eliminar Post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:3000/posts/{{post_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "1. Listar Comentarios de un Post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/comments?postId={{post_id}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "postId",
+                  "value": "{{post_id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Crear Comentario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"postId\": \"{{post_id}}\", \"name\": \"Usuario Comentarista\", \"email\": \"test@email.com\", \"body\": \"Excelente art\\u00edculo.\"}"
+            },
+            "url": "http://localhost:3000/comments"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "post_id",
+      "value": "REEMPLAZAR_CON_ID_REAL"
+    }
+  ]
+}

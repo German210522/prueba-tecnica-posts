@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-main: #1e293b; /* Color de texto más profesional */
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+
+  /* Colores para los fondos profesionales (Mesh Gradient Palette) */
+  --bg-mesh-1: #cffafe; /* Cian claro */
+  --bg-mesh-2: #e0e7ff; /* Índigo claro */
+  --bg-mesh-3: #f3e8ff; /* Púrpura claro */
+  --bg-base: #f8fafc;   /* Color base (gris azulado muy claro) */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  /* El fondo base se define aquí, pero será sobreescrito por los componentes */
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Spinner y utilidades se mantienen igual... */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(37, 99, 235, 0.1);
+  border-left-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 500; cursor: pointer; border: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+.btn-primary { background-color: var(--primary); color: white; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3); }
+.input-field { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: #f9fafb; transition: all 0.2s; font-size: 0.95rem; }
+.input-field:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
